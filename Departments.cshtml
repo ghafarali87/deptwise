@@ -1,0 +1,61 @@
+﻿@model IEnumerable<DeptWise.Models.Department>
+@{
+    ViewData["Title"] = "All Departments";
+}
+
+<div class="text-center text-white mb-5">
+    <h1 class="display-4 fw-bold">
+        <i class="fas fa-building"></i> Browse Departments
+    </h1>
+    <p class="lead">Explore all available departments and find your perfect fit</p>
+</div>
+
+<div class="row">
+    @foreach (var dept in Model)
+    {
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                @if (!string.IsNullOrEmpty(dept.ImagePath))
+                {
+                    <img src="@dept.ImagePath" class="card-img-top" alt="@dept.Name" style="height: 200px; object-fit: cover;">
+                }
+                else
+                {
+                    <div class="bg-primary text-white text-center py-5">
+                        <i class="fas fa-graduation-cap fa-4x"></i>
+                    </div>
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@dept.Name</h5>
+                    <p class="mb-2">
+                        <span class="badge bg-info">@dept.Code</span>
+                        <span class="badge bg-secondary">@dept.Degree</span>
+                        <span class="badge bg-success">@dept.JobDemand</span>
+                    </p>
+                    <p class="card-text text-muted small">@dept.Description</p>
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-star"></i> Difficulty: @dept.DifficultyLevel/10
+                        </small>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-success fw-bold">
+                            <i class="fas fa-money-bill"></i> PKR @dept.StartingSalaryMin.ToString("N0") - @dept.StartingSalaryMax.ToString("N0")
+                        </small>
+                    </div>
+                    <a href="/Department/Details/@dept.DepartmentId" class="btn btn-primary w-100">
+                        <i class="fas fa-info-circle"></i> View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center text-white">
+        <i class="fas fa-inbox fa-4x mb-3"></i>
+        <h3>No departments available yet</h3>
+    </div>
+}

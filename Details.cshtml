@@ -1,0 +1,145 @@
+﻿@model DeptWise.ViewModels.DepartmentDetailsViewModel
+@{
+    ViewData["Title"] = Model.Department.Name;
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            @if (!string.IsNullOrEmpty(Model.Department.ImagePath))
+            {
+                <img src="@Model.Department.ImagePath" class="card-img-top" alt="@Model.Department.Name">
+            }
+            <div class="card-body">
+                <h1 class="card-title">
+                    @Model.Department.Name
+                    <span class="badge bg-info">@Model.Department.Code</span>
+                </h1>
+                <p class="lead">@Model.Department.Description</p>
+
+                <hr>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-certificate"></i> Degree</h5>
+                        <p>@Model.Department.Degree (@Model.Department.Duration Years)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-chart-line"></i> Job Demand</h5>
+                        <p>
+                            <span class="badge bg-success fs-6">@Model.Department.JobDemand</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h5><i class="fas fa-book"></i> What You'll Learn</h5>
+                    <ul>
+                        @foreach (var item in Model.Department.WhatYouLearn.Split(','))
+                        {
+                            <li>@item.Trim()</li>
+                        }
+                    </ul>
+                </div>
+
+                <div class="mb-4">
+                    <h5><i class="fas fa-briefcase"></i> Career Opportunities</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var job in Model.Department.JobTitles.Split(','))
+                        {
+                            <span class="badge bg-primary">@job.Trim()</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h5><i class="fas fa-money-bill-wave"></i> Salary Range</h5>
+                    <p class="fs-4 text-success fw-bold">
+                        PKR @Model.Department.StartingSalaryMin.ToString("N0") - @Model.Department.StartingSalaryMax.ToString("N0")
+                    </p>
+                    <small class="text-muted">Starting salary for fresh graduates</small>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Department.SkillsRequired))
+                {
+                    <div class="mb-4">
+                        <h5><i class="fas fa-tools"></i> Skills Required</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var skill in Model.Department.SkillsRequired.Split(','))
+                            {
+                                <span class="badge bg-secondary">@skill.Trim()</span>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="mb-4">
+                    <h5><i class="fas fa-star"></i> Difficulty Level</h5>
+                    <div class="progress" style="height: 30px;">
+                        <div class="progress-bar bg-warning" style="width: @(Model.Department.DifficultyLevel * 10)%">
+                            @Model.Department.DifficultyLevel / 10
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        @if (Model.LatestMarketData != null)
+        {
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-bar"></i> Market Data (@Model.LatestMarketData.Year)
+                    </h5>
+                    <hr>
+                    <p>
+                        <strong>Job Openings:</strong><br>
+                        <span class="fs-4 text-primary">@Model.LatestMarketData.JobOpenings</span>
+                    </p>
+                    <p>
+                        <strong>Avg. Salary:</strong><br>
+                        <span class="fs-4 text-success">PKR @Model.LatestMarketData.AverageSalary.ToString("N0")</span>
+                    </p>
+                    <p>
+                        <strong>Growth Rate:</strong><br>
+                        <span class="fs-4 text-info">@Model.LatestMarketData.GrowthRate%</span>
+                    </p>
+                </div>
+            </div>
+        }
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Quick Actions</h5>
+                <hr>
+                <a href="/Quiz/Start" class="btn btn-success w-100 mb-2">
+                    <i class="fas fa-clipboard-check"></i> Take Quiz
+                </a>
+                <a href="/Home/Departments" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-list"></i> Browse All
+                </a>
+            </div>
+        </div>
+
+        @if (Model.SimilarDepartments.Any())
+        {
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Similar Departments</h5>
+                    <hr>
+                    @foreach (var similar in Model.SimilarDepartments)
+                    {
+                        <a href="/Department/Details/@similar.DepartmentId" class="d-block mb-2 text-decoration-none">
+                            <div class="p-2 border rounded">
+                                <strong>@similar.Name</strong>
+                                <span class="badge bg-info float-end">@similar.Code</span>
+                            </div>
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

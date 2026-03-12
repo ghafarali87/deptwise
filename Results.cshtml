@@ -1,0 +1,68 @@
+﻿@model DeptWise.ViewModels.QuizResultsViewModel
+@{
+    ViewData["Title"] = "Quiz Results";
+}
+
+<div class="text-center text-white mb-5">
+    <h1 class="display-4 fw-bold">
+        <i class="fas fa-trophy"></i> Your Perfect Matches!
+    </h1>
+    <p class="lead">Based on your answers, here are your top 5 department recommendations</p>
+</div>
+
+@foreach (var rec in Model.Recommendations)
+{
+    <div class="card mb-4">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+                <div class="col-md-1 text-center">
+                    @if (rec.Rank == 1)
+                    {
+                        <i class="fas fa-trophy fa-3x text-warning"></i>
+                    }
+                    else if (rec.Rank == 2)
+                    {
+                        <i class="fas fa-medal fa-3x" style="color: silver"></i>
+                    }
+                    else if (rec.Rank == 3)
+                    {
+                        <i class="fas fa-medal fa-3x" style="color: #cd7f32"></i>
+                    }
+                    else
+                    {
+                        <h2 class="text-muted">#@rec.Rank</h2>
+                    }
+                </div>
+                <div class="col-md-7">
+                    <h3>@rec.Department.Name</h3>
+                    <p class="mb-2">
+                        <span class="badge bg-info">@rec.Department.Code</span>
+                        <span class="badge bg-secondary">@rec.Department.Degree</span>
+                        <span class="badge bg-success">@rec.Department.JobDemand Demand</span>
+                    </p>
+                    <p class="mb-0 text-muted">@rec.MatchReason</p>
+                </div>
+                <div class="col-md-2 text-center">
+                    <div class="mb-2">
+                        <h2 class="text-primary mb-0">@rec.MatchScore%</h2>
+                        <small class="text-muted">Match</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <a href="/Department/Details/@rec.Department.DepartmentId" class="btn btn-primary w-100">
+                        <i class="fas fa-info-circle"></i> Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="text-center mt-5">
+    <a href="/" class="btn btn-light btn-lg me-2">
+        <i class="fas fa-home"></i> Back to Home
+    </a>
+    <a href="/Quiz/Start" class="btn btn-outline-light btn-lg">
+        <i class="fas fa-redo"></i> Retake Quiz
+    </a>
+</div>

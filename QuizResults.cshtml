@@ -1,0 +1,62 @@
+﻿@model IEnumerable<DeptWise.Models.QuizResult>
+@{
+    ViewData["Title"] = "Quiz Results";
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-chart-bar"></i> Quiz Results</h2>
+    <hr>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Match Score</th>
+                    <th>Match Reason</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var result in Model)
+                {
+                    <tr>
+                        <td>@result.ResultId</td>   
+                        <td>@(result.UserName ?? "Anonymous")</td>
+                        <td>@(result.UserEmail ?? "-")</td>
+                        <td>
+                            <span class="badge bg-primary">
+                                @(result.Department?.Name ?? "N/A")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="progress" style="height: 20px; width: 100px;">
+                                <div class="progress-bar bg-success"
+                                     style="width: @result.MatchScore%">
+                                    @result.MatchScore%
+                                </div>
+                            </div>
+                        </td>
+                        <td><small>@result.MatchReason</small></td>
+                        <td><small>@result.QuizDate.ToString("dd MMM yyyy")</small></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center mt-5">
+            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">No quiz results yet</h4>
+        </div>
+    }
+
+    <a href="/Admin/Index" class="btn btn-secondary mt-3">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
